@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="ByteCare — онлайн-помощник магазина электроники">
+  <title>ByteCare — поддержка магазина электроники</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css?v=20261211-2">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <main id="auth-screen" class="auth-layout">
+    <section class="auth-brand-panel">
+      <a class="brand brand-large" href="/" aria-label="ByteCare">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>byte<span class="brand-accent">care</span></span>
+      </a>
+      <div class="brand-copy">
+        <p class="eyebrow">ВАША ТЕХНИКА — НАША ЗАБОТА</p>
+        <h1>Поддержка,<br>которая <span>разбирается</span><br>в деталях.</h1>
+        <p class="brand-description">Поможем с выбором техники, доставкой, оплатой и гарантией. Начните диалог — мы на связи.</p>
+      </div>
+      <div class="brand-bottom">
+        <div class="avatar-stack" aria-hidden="true"><span>BC</span><span>24</span><span>✓</span></div>
+        <p>Умная поддержка<br><strong>в одном окне</strong></p>
+      </div>
+    </section>
+
+    <section class="auth-side">
+      <div class="auth-card">
+        <div class="mobile-brand brand">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span>byte<span class="brand-accent">care</span></span>
+        </div>
+        <div class="auth-heading">
+          <span class="mini-label">ЛИЧНЫЙ КАБИНЕТ</span>
+          <h2 id="auth-title">Создайте аккаунт</h2>
+          <p id="auth-subtitle">Зарегистрируйтесь, чтобы начать общение с поддержкой.</p>
+        </div>
+
+        <div class="auth-switch" role="tablist" aria-label="Регистрация или вход">
+          <button id="register-tab" class="switch-button active" type="button" role="tab" aria-selected="true">Регистрация</button>
+          <button id="login-tab" class="switch-button" type="button" role="tab" aria-selected="false">Войти</button>
+        </div>
+
+        <form id="register-form" class="auth-form">
+          <label for="register-name">Как к вам обращаться?</label>
+          <input id="register-name" name="full_name" type="text" placeholder="Ваше имя" minlength="2" maxlength="100" autocomplete="name" required>
+          <label for="register-email">Электронная почта</label>
+          <input id="register-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          <label for="register-password">Пароль</label>
+          <input id="register-password" name="password" type="password" placeholder="Не менее 8 символов" minlength="8" maxlength="128" autocomplete="new-password" required>
+          <p class="form-hint">Создавая аккаунт, вы сможете сохранять историю диалогов.</p>
+          <button class="primary-button" type="submit"><span>Создать аккаунт</span><span class="button-arrow">↗</span></button>
+        </form>
+
+        <form id="login-form" class="auth-form hidden">
+          <label for="login-email">Электронная почта</label>
+          <input id="login-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          <label for="login-password">Пароль</label>
+          <input id="login-password" name="password" type="password" placeholder="Ваш пароль" minlength="8" maxlength="128" autocomplete="current-password" required>
+          <button class="primary-button login-submit" type="submit"><span>Войти в аккаунт</span><span class="button-arrow">↗</span></button>
+        </form>
+        <div id="auth-error" class="error-message" role="alert" aria-live="polite"></div>
+        <div class="secure-note"><span class="lock-icon">⌑</span> Ваши данные защищены. Пароль хранится в виде криптографического хэша.</div>
+      </div>
+      <p class="auth-footer">BYTECARE <span>•</span> СЛУЖБА ПОДДЕРЖКИ</p>
+    </section>
+  </main>
+
+  <main id="chat-screen" class="chat-layout hidden">
+    <aside class="sidebar">
+      <a class="brand sidebar-brand" href="/" aria-label="ByteCare">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>byte<span class="brand-accent">care</span></span>
+      </a>
+      <button id="new-chat-button" class="new-chat-button" type="button"><span class="plus-icon">＋</span> Новый диалог</button>
+      <div class="sidebar-label">ВАША ПОДДЕРЖКА</div>
+      <div class="support-card">
+        <div class="support-icon">✳</div>
+        <div><strong>ByteCare AI</strong><span>Помощник магазина</span></div>
+        <span class="online-dot"></span>
+      </div>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-label">МОЖЕМ ПОМОЧЬ С</div>
+      <div class="topic-list">
+        <button class="topic-button" data-prompt="Как узнать сроки доставки?" type="button"><span>↗</span> Доставка и заказы</button>
+        <button class="topic-button" data-prompt="Какие способы оплаты доступны?" type="button"><span>▤</span> Оплата</button>
+        <button class="topic-button" data-prompt="Как оформить возврат товара?" type="button"><span>↶</span> Возврат и обмен</button>
+        <button class="topic-button" data-prompt="Как работает гарантия?" type="button"><span>◇</span> Гарантия и ремонт</button>
+        <button class="topic-button" data-prompt="Помоги выбрать ноутбук" type="button"><span>⌘</span> Выбор техники</button>
+      </div>
+      <div class="sidebar-label">ИСТОРИЯ ДИАЛОГОВ</div>
+      <div id="chat-history-list" class="chat-history-list" aria-label="Сохранённые диалоги"></div>
+      <div class="sidebar-bottom">
+        <div class="user-profile">
+          <div id="user-avatar" class="user-avatar">U</div>
+          <div class="user-details"><strong id="sidebar-user-name">Пользователь</strong><span id="sidebar-user-email">email@example.com</span></div>
+          <button id="logout-button" class="logout-button" title="Выйти" aria-label="Выйти" type="button">↗</button>
+        </div>
+      </div>
+    </aside>
+
+    <section class="chat-main">
+      <header class="chat-topbar">
+        <div class="chat-topbar-title"><span class="topbar-icon">✳</span><div><strong>Чат поддержки</strong><span><i class="online-dot"></i> Обычно отвечаем сразу</span></div></div>
+        <div class="topbar-right">
+          <div class="chat-actions">
+            <button id="clear-chat-button" class="chat-action-button clear-chat-action" type="button" title="Очистить сообщения" aria-label="Очистить чат">
+              <svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7v5h5"/><path d="M5.6 15a8 8 0 1 0-.1-6.1L4 12"/></svg>
+              <span class="action-label">Очистить</span>
+            </button>
+            <button id="delete-chat-button" class="chat-action-button delete-chat-action" type="button" title="Удалить диалог" aria-label="Удалить диалог">
+              <svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="m18.5 7-.9 13h-11L5.5 7"/><path d="M10 11v5M14 11v5"/></svg>
+              <span class="action-label">Удалить</span>
+            </button>
+          </div>
+          <span class="secure-pill"><span>⌑</span> Защищённый диалог</span><span class="version-pill">BETA</span>
+        </div>
+      </header>
+
+      <div id="messages" class="messages-area" aria-live="polite" aria-label="История сообщений">
+        <div class="welcome-block">
+          <div class="welcome-spark">✳</div>
+          <p class="welcome-kicker">РАДЫ ВАС ВИДЕТЬ</p>
+          <h1>Чем можем<br><span>помочь сегодня?</span></h1>
+          <p class="welcome-description">Я виртуальный помощник ByteCare. Расскажите, что вас интересует, и я постараюсь помочь.</p>
+          <div class="suggestion-grid">
+            <button class="suggestion-card" data-prompt="Как узнать сроки доставки?" type="button"><span class="suggestion-icon">↗</span><span><strong>Где мой заказ?</strong><small>Сроки и условия доставки</small></span><b>→</b></button>
+            <button class="suggestion-card" data-prompt="Как оформить возврат товара?" type="button"><span class="suggestion-icon">↶</span><span><strong>Хочу оформить возврат</strong><small>Обмен и возврат товаров</small></span><b>→</b></button>
+            <button class="suggestion-card" data-prompt="Как работает гарантия?" type="button"><span class="suggestion-icon">◇</span><span><strong>Вопрос по гарантии</strong><small>Ремонт и обслуживание</small></span><b>→</b></button>
+            <button class="suggestion-card" data-prompt="Помоги выбрать ноутбук" type="button"><span class="suggestion-icon">⌘</span><span><strong>Помощь с выбором</strong><small>Подберём технику под задачи</small></span><b>→</b></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="composer-wrap">
+        <form id="message-form" class="composer">
+          <textarea id="message-input" rows="1" maxlength="2000" placeholder="Напишите свой вопрос..." aria-label="Текст сообщения" required></textarea>
+          <button id="send-button" class="send-button" type="submit" aria-label="Отправить сообщение"><span>↑</span></button>
+        </form>
+        <p class="composer-footnote">ByteCare может ошибаться. Важные детали заказа уточняйте у сотрудника поддержки.</p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/static/js/app.js?v=20261211-2"></script>
+</body>
+</html>
